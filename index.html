@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Мурас</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="live" id="live" aria-hidden="true"></div>
+<header class="top" id="topbar">
+  <div class="bar">
+    <button class="back" id="backBtn" type="button" aria-label="Back"></button>
+    <a class="brand" href="#home" aria-label="Мурас">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="var(--pine)" stroke-width="3"/><path d="M20 3v34M5.3 11.5L34.7 28.5M5.3 28.5L34.7 11.5" stroke="var(--flag)" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="20" r="4" fill="var(--sun)"/></svg>
+      <span>Мурас</span>
+    </a>
+    <div class="crumb" id="crumb"></div>
+    <nav class="dnav" aria-label="menu" id="dnav"></nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Language" id="langseg">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ky" aria-pressed="false">KY</button>
+      </div>
+      <button class="lang-cycle" id="langCycle" type="button" aria-label="Language">RU</button>
+      <button class="prof-btn" type="button" id="profBtn"><span class="pa" id="profAv">+</span><span class="pl" id="profLbl"></span></button>
+      <a class="sos-chip" href="#sos">SOS<span class="sos-n"> 112</span></a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="drawer"></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page" id="v-home">
+    <div class="hero">
+      <div class="wrap">
+        <div class="kicker" data-i="hero_k"></div>
+        <h1 data-i="hero_h"></h1>
+        <p class="lead" data-i="hero_p"></p>
+        <div class="cta">
+          <a class="btn sun" href="#plan" data-i="nav_plan"></a>
+          <a class="btn" href="#guides" data-i="cta_guides"></a>
+          <a class="btn ghost" href="#sos" data-i="cta_sos"></a>
+        </div>
+      </div>
+      <svg class="ridges" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+        <path class="r3" d="M0 80L110 40L200 66L320 8L440 68L560 30L700 76L820 20L950 72L1080 34L1200 66V150H0Z"/>
+        <path class="cap" d="M320 8L298 30L312 26L322 36L336 26L350 32Z"/>
+        <path class="cap" d="M820 20L800 42L813 38L823 47L836 38L848 44Z"/>
+        <path class="r2" d="M0 112L150 66L260 100L400 52L520 106L680 60L800 108L940 56L1070 102L1200 78V150H0Z"/>
+        <path class="r1" d="M0 138L180 112L320 134L480 108L640 136L820 112L1000 134L1200 116V150H0Z"/>
+      </svg>
+    </div>
+    <div class="wrap pg">
+      <div class="eyebrow" data-i="home_h"></div>
+      <div class="tiles" id="homeTiles"></div>
+      <div class="eyebrow" style="margin-top:28px" data-i="how_h"></div>
+      <div class="steps3" id="homeSteps"></div>
+      <div id="homeContact" style="margin-top:18px"></div>
+      <div class="eyebrow" style="margin-top:28px" data-i="sos_strip"></div>
+      <div class="grid em" id="homeSos"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-regions" hidden>
+    <div class="wrap ph"><h1 data-i="reg_h"></h1><p data-i="reg_p"></p></div>
+    <div class="wrap pg">
+      <div class="grid regions" id="regionGrid"></div>
+      <div class="detail" id="regionDetail"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-guides" hidden>
+    <div class="wrap ph"><h1 data-i="guides_h"></h1><p data-i="guides_p"></p></div>
+    <div class="wrap pg">
+      <div class="filters">
+        <div class="field"><label for="f-region" data-i="f_region"></label><select id="f-region"></select></div>
+        <div class="field"><label for="f-lang" data-i="f_lang"></label><select id="f-lang"></select></div>
+        <a class="btn ghost filt-cta" href="#become" data-i="nav_become"></a>
+      </div>
+      <div class="grid guides" id="guideGrid"></div>
+      <p class="note" data-i="demo_note"></p>
+      <p class="note" data-i="vf_how"></p>
+    </div>
+  </section>
+
+  <section class="page" id="v-become" hidden>
+    <div class="wrap ph"><h1 data-i="become_h"></h1><p data-i="become_p"></p></div>
+    <div class="wrap pg">
+      <div class="panel" id="becomePanel" style="margin-top:0">
+        <div><div id="mine"></div></div>
+        <form class="f" id="guideForm" novalidate>
+          <div class="field"><label for="gf-name" data-i="l_name"></label><input type="text" id="gf-name" maxlength="60" autocomplete="name"></div>
+          <div class="field"><label for="gf-contact" data-i="l_contact"></label><input type="text" id="gf-contact" maxlength="80" placeholder="+996 ..., @username"></div>
+          <div class="field"><label for="gf-region" data-i="l_region"></label><select id="gf-region"></select></div>
+          <div class="field"><label for="gf-spec" data-i="l_spec"></label><select id="gf-spec"></select></div>
+          <div class="field full"><span class="lbl" data-i="l_langs"></span><div class="checks" id="gf-langs"></div></div>
+          <div class="field"><label for="gf-price" data-i="l_price"></label><input type="number" id="gf-price" min="5" max="1000" step="1" inputmode="numeric"></div>
+          <div class="field full"><label for="gf-bio" data-i="l_bio"></label><textarea id="gf-bio" maxlength="400"></textarea></div>
+          <div class="full actions"><button class="btn" type="submit" id="gf-submit"></button><span class="msg" id="gf-msg" role="status"></span></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="v-hotels" hidden>
+    <div class="wrap ph"><h1 data-i="hot_h"></h1><p data-i="hot_p"></p></div>
+    <div class="wrap pg">
+      <div class="hotels">
+        <div class="mapbox">
+          <svg id="hotelMap" viewBox="0 0 560 560" role="group" aria-label="Hotels"></svg>
+          <p class="note" data-i="map_note"></p>
+        </div>
+        <div class="detail hdetail" id="hotelDetail"></div>
+        <div class="hlist" id="hotelList"></div>
+      </div>
+      <p class="note" data-i="hotel_src_note"></p>
+    </div>
+  </section>
+
+  <section class="page" id="v-trip" hidden>
+    <div class="wrap ph"><h1 data-i="trip_h"></h1><p data-i="trip_p"></p></div>
+    <div class="wrap pg">
+      <div class="steps3" id="tripSteps"></div>
+      <div class="eyebrow" data-i="presets_h"></div>
+      <div class="chips presets" id="presets" style="margin-bottom:16px"></div>
+      <div class="trip">
+        <div>
+          <div class="three">
+            <div class="field"><label for="t-date" data-i="t_arrival"></label><input type="date" id="t-date"></div>
+            <div class="field"><label for="t-nights" data-i="t_nights"></label><input type="number" id="t-nights" min="1" max="60" value="3" inputmode="numeric"></div>
+            <div class="field"><label for="t-people" data-i="t_people"></label><input type="number" id="t-people" min="1" max="60" value="2" inputmode="numeric"></div>
+          </div>
+          <div id="svcList"></div>
+          <div class="svc" style="margin-top:4px">
+            <b style="font-family:var(--display);font-size:14.5px" data-i="pay_h"></b>
+            <div class="opts" style="margin-left:0" id="payOpts"></div>
+            <small data-i="pay_note" style="display:block;margin-top:8px;color:var(--muted);font-size:13.5px"></small>
+          </div>
+          <div class="field" style="margin-top:12px"><label for="t-note" data-i="t_note"></label><textarea id="t-note" maxlength="400"></textarea></div>
+        </div>
+        <aside class="tripsum" id="tripsum">
+          <div class="eyebrow" data-i="t_sum"></div>
+          <div id="timeline"></div>
+          <div class="totalrow"><span data-i="t_total"></span><strong id="t-total">0</strong></div>
+          <p class="note" data-i="t_est"></p>
+          <div class="actions" style="margin-top:14px"><button class="btn" type="button" id="t-order" data-i="t_order"></button></div>
+          <div class="msg err" id="t-msg" role="status"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="v-city" hidden>
+    <div class="wrap ph"><h1 data-i="city_h"></h1><p data-i="city_p"></p></div>
+    <div class="wrap pg">
+      <div class="tabs" id="cityTabs"></div>
+      <div class="cityhead" id="cityHead"></div>
+      <div class="grid topics" id="topicGrid"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-sos" hidden>
+    <div class="wrap ph"><h1 data-i="sos_h"></h1><p data-i="sos_p"></p></div>
+    <div class="wrap pg">
+      <div class="grid em" id="emGrid"></div>
+      <div id="sitList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-checklist" hidden>
+    <div class="wrap ph"><h1 data-i="chk_h"></h1><p data-i="chk_p"></p></div>
+    <div class="wrap pg">
+      <div class="progbox">
+        <div class="progtxt"><b id="ck-count"></b><span id="ck-pct"></span></div>
+        <div class="prog"><i id="ck-bar"></i></div>
+      </div>
+      <div class="filters" style="margin-top:16px">
+        <div class="field"><label for="ck-season" data-i="chk_season"></label><select id="ck-season"></select></div>
+        <button class="btn ghost filt-cta" type="button" id="ck-dl" data-i="chk_download"></button>
+      </div>
+      <div class="msg" id="ck-msg" role="status"></div>
+      <div id="ckSeason" class="cityhead" style="margin-top:6px"></div>
+      <div class="grid ckgrid" id="ckGroups"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-orders" hidden>
+    <div class="wrap ph"><h1 data-i="orders_h"></h1><p data-i="orders_p"></p></div>
+    <div class="wrap pg">
+      <div class="card" id="profCard" style="margin-bottom:16px"></div>
+      <div id="orderList"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-rent" hidden>
+    <div class="wrap ph"><h1 data-i="rent_h"></h1><p data-i="rent_p"></p></div>
+    <div class="wrap pg">
+      <p class="rnote" data-i="rent_note"></p>
+      <div class="tabs" id="rentTabs"></div>
+      <div class="rentgrid" id="rentGrid"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-faq" hidden>
+    <div class="wrap ph"><h1 data-i="faq_h"></h1><p data-i="faq_p"></p></div>
+    <div class="wrap pg"><div class="faq" id="faqList"></div></div>
+  </section>
+
+  <section class="page" id="v-about" hidden>
+    <div class="wrap ph"><h1 data-i="about_h"></h1><p data-i="about_p"></p></div>
+    <div class="wrap pg">
+      <div class="steps3" id="aboutSteps"></div>
+      <div class="abgrid">
+        <div class="about-stat">
+          <div class="eyebrow" style="color:inherit;opacity:.85" data-i="ab_mkt_h"></div>
+          <div class="big"><span id="aboutBig"></span><small data-i="ab_mkt_u"></small></div>
+          <div class="bars" id="aboutBars" role="img" aria-label="2020–2024"></div>
+          <p class="note" style="color:inherit;opacity:.85;margin:12px 0 0" data-i="ab_mkt_src"></p>
+        </div>
+        <div class="card">
+          <div class="eyebrow" data-i="ab_prob_h"></div>
+          <h3 data-i="ab_prob_t"></h3>
+          <p class="bio" data-i="ab_prob_p"></p>
+          <div class="eyebrow" style="margin-top:8px" data-i="ab_biz_h"></div>
+          <h3 data-i="ab_biz_t"></h3>
+          <p class="bio" data-i="ab_biz_p"></p>
+        </div>
+        <div class="card">
+          <div class="eyebrow" data-i="ab_ex_h"></div>
+          <div class="big" style="font-family:var(--display);font-weight:700;font-size:30px">2&nbsp;000 <span data-i="som"></span></div>
+          <div class="split"><i class="s90">90%</i><i class="s10">10%</i></div>
+          <p class="bio" data-i="ab_ex_p"></p>
+        </div>
+        <div class="card">
+          <div class="eyebrow" data-i="ab_plan_h"></div>
+          <div class="tline" id="aboutPlan"></div>
+          <p class="note" style="margin:0" data-i="ab_plan_note"></p>
+        </div>
+      </div>
+      <div class="card" style="margin-top:14px">
+        <div class="eyebrow" data-i="ab_diff_h"></div>
+        <p class="bio" data-i="ab_diff_p"></p>
+        <p class="note" style="margin:0" data-i="ab_status"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="v-plan" hidden>
+    <div class="wrap ph"><h1 data-i="pl_h"></h1><p data-i="pl_p"></p></div>
+    <div class="wrap pg">
+      <form class="card f" id="planForm" style="grid-template-columns:minmax(0,1fr);max-width:620px" novalidate>
+        <div class="field"><label for="pl-region" data-i="pl_region"></label><select id="pl-region"></select></div>
+        <div class="field"><label for="pl-date" data-i="pl_date"></label><input type="date" id="pl-date"></div>
+        <div class="field"><span class="lbl" data-i="pl_nights"></span><div class="tabs" id="pl-nights"></div></div>
+        <div class="field"><label for="pl-people" data-i="pl_people"></label><input type="number" id="pl-people" min="1" max="60" value="2" inputmode="numeric"></div>
+        <div class="field"><label for="pl-from" data-i="pl_from"></label><select id="pl-from"></select></div>
+        <div class="actions"><button class="btn" type="submit" data-i="pl_go"></button></div>
+        <div class="msg" id="pl-msg" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page" id="v-contact" hidden>
+    <div class="wrap ph"><h1 data-i="ct_h"></h1><p data-i="ct_p"></p></div>
+    <div class="wrap pg"><div class="card ctcard" id="contactCard"></div></div>
+  </section>
+
+  <section class="page" id="v-privacy" hidden>
+    <div class="wrap ph"><h1 data-i="pv_h"></h1><p data-i="pv_p"></p></div>
+    <div class="wrap pg">
+      <div class="prose">
+        <div><h3 data-i="pv1_h"></h3><p data-i="pv1_p"></p></div>
+        <div><h3 data-i="pv2_h"></h3><p data-i="pv2_p"></p></div>
+        <div><h3 data-i="pv3_h"></h3><p data-i="pv3_p"></p></div>
+        <div><h3 data-i="pv4_h"></h3><p data-i="pv4_p"></p></div>
+        <div><h3 data-i="pv5_h"></h3><p data-i="pv5_p"></p></div>
+        <div><h3 data-i="pv6_h"></h3><p data-i="pv6_p"></p></div>
+        <div><h3 data-i="pv7_h"></h3><p data-i="pv7_p"></p></div>
+        <p class="note" data-i="pv_stats"></p>
+        <p class="note" data-i="pv_draft"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="page" id="v-more" hidden>
+    <div class="wrap ph"><h1 data-i="more_h"></h1></div>
+    <div class="wrap pg">
+      <div class="tiles" id="moreTiles"></div>
+    </div>
+  </section>
+
+  <section class="page" id="v-team" hidden>
+    <div class="wrap ph"><h1 data-i="admin_h"></h1></div>
+    <div class="wrap pg">
+      <p class="note" id="teamLock" data-i="team_lock"></p>
+      <div id="statsBox" hidden></div>
+      <div class="panel adm" id="adminPanel" hidden style="margin-top:0">
+        <div>
+          <div class="eyebrow" data-i="adm_orders"></div><div id="adminBookings"></div>
+          <div class="eyebrow" style="margin-top:28px" data-i="pend_list"></div><div id="adminGuides"></div>
+        </div>
+        <div>
+          <div class="eyebrow" data-i="adm_hotels"></div><div id="adminHotels"></div>
+          <div class="eyebrow" style="margin-top:28px" data-i="adm_reviews"></div><div id="adminReviews"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer><div class="wrap">
+    <b style="color:var(--fg)">Мурас · Muras</b>
+    <span data-i="foot_1"></span>
+    <span data-i="foot_2"></span>
+    <span><a href="#contact" data-i="nav_contact"></a> · <a href="#privacy" data-i="nav_privacy"></a></span>
+  </div></footer>
+</main>
+
+<div class="tripbar" id="tripbar" hidden>
+  <div><small data-i="bar_total"></small><strong id="tb-total">0</strong></div>
+  <button class="btn sun" type="button" id="tb-order" data-i="bar_order"></button>
+</div>
+
+<nav class="tabbar" id="tabbar" aria-label="menu"></nav>
+
+<div class="drawer-ov" id="drawer" hidden><nav class="drawer" id="drawerNav" aria-label="menu"></nav></div>
+
+<div class="ov" id="bookOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+    <div id="bkForm">
+      <h3 id="bk-title"></h3>
+      <p class="note" id="bk-guide" style="margin:6px 0 12px"></p>
+      <form class="f" id="bookingForm" style="grid-template-columns:minmax(0,1fr)" novalidate>
+        <div class="two">
+          <div class="field"><label for="bk-date" data-i="l_date"></label><input type="date" id="bk-date"></div>
+          <div class="field"><label for="bk-people" id="bk-people-l"></label><input type="number" id="bk-people" min="1" max="30" value="2" inputmode="numeric"></div>
+        </div>
+        <div class="field" id="bk-date2-f" hidden><label for="bk-date2" data-i="l_date_to"></label><input type="date" id="bk-date2"></div>
+        <div class="bk-est" id="bk-est" hidden></div>
+        <div class="field"><label for="bk-name" data-i="l_yname"></label><input type="text" id="bk-name" maxlength="60"></div>
+        <div class="field"><label for="bk-contact" data-i="l_ycontact"></label><input type="text" id="bk-contact" maxlength="80" placeholder="+996 ..., @username"></div>
+        <div class="field"><label for="bk-note" data-i="l_note"></label><textarea id="bk-note" maxlength="400"></textarea></div>
+        <div class="actions"><button class="btn" type="submit" data-i="send"></button><button class="btn ghost" type="button" id="bk-cancel" data-i="close"></button></div>
+        <div class="msg err" id="bk-msg" role="status"></div>
+      </form>
+    </div>
+    <div id="bkDone" class="done" hidden>
+      <div class="done-ic" id="done-ic"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="c" cx="26" cy="26" r="24"/><path class="k" d="M15 27l8 8 14-16"/></svg></div>
+      <h3 id="done-h"></h3>
+      <p class="done-p" id="bk-done-p"></p>
+      <div class="done-sum" id="done-sum"></div>
+      <ol class="done-steps" id="done-steps"></ol>
+      <p class="done-guide" id="done-guide" hidden></p>
+      <details class="done-txt" id="done-txt"><summary data-i="done_text"></summary><div class="copybox" id="bk-copy"><code id="bk-copy-text"></code><button class="btn small ghost" type="button" id="bk-copy-btn"></button></div></details>
+      <div class="done-actions">
+        <a class="btn sun" id="bk-wa" href="#" target="_blank" rel="noopener" data-i="wa_send"></a>
+        <a class="btn ghost" id="bk-tg" href="https://t.me/kanzixjo" target="_blank" rel="noopener" data-i="tg_send"></a>
+        <div class="row2"><a class="btn ghost" href="#orders" id="bk-orders" data-i="nav_orders"></a><button class="btn ghost" type="button" id="bk-close" data-i="close"></button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="profOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pf-title">
+    <h3 id="pf-title" data-i="pf_h"></h3>
+    <p class="note" id="pf-why" style="margin:0" data-i="pf_why"></p>
+    <form class="f" id="profForm" style="grid-template-columns:minmax(0,1fr)" novalidate>
+      <div class="field"><label for="pf-name" data-i="l_name"></label><input type="text" id="pf-name" maxlength="60" autocomplete="name"></div>
+      <div class="field"><label for="pf-country" data-i="pf_country"></label><input type="text" id="pf-country" maxlength="60" autocomplete="country-name"></div>
+      <div class="field"><label for="pf-contact" data-i="pf_contact"></label><input type="text" id="pf-contact" maxlength="80" placeholder="+..., @username"></div>
+      <div class="field"><label for="pf-lang" data-i="pf_lang"></label><select id="pf-lang"><option value="ru">Русский</option><option value="en">English</option><option value="ky">Кыргызча</option><option value="zh">中文</option><option value="tr">Türkçe</option><option value="de">Deutsch</option></select></div>
+      <p class="pconsent"><span data-i="pf_consent"></span> <a href="#privacy" data-i="pv_link"></a></p>
+      <div class="actions"><button class="btn" type="submit" id="pf-submit"></button><button class="btn ghost" type="button" id="pf-cancel" data-i="close"></button></div>
+      <div class="msg" id="pf-msg" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<div class="ov" id="rvOv" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rv-title">
+    <h3 id="rv-title" data-i="rv_h"></h3>
+    <p class="note" id="rv-hotel" style="margin:0"></p>
+    <form class="f" id="reviewForm" style="grid-template-columns:minmax(0,1fr)" novalidate>
+      <div class="field"><span class="lbl" data-i="rv_rating"></span><div class="stars" id="rv-stars"></div></div>
+      <div class="field"><label for="rv-text" data-i="rv_text"></label><textarea id="rv-text" maxlength="500"></textarea></div>
+      <div class="actions"><button class="btn" type="submit" data-i="rv_send"></button><button class="btn ghost" type="button" id="rv-cancel" data-i="close"></button></div>
+      <div class="msg" id="rv-msg" role="status"></div>
+    </form>
+  </div>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
